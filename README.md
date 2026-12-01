@@ -37,10 +37,8 @@ The dedicated [`PPT AND REPORT/`](./PPT%20AND%20REPORT/) folder contains:
 
 ---
 
-## 📊 Presentation Deck & Documentation
+## 📄 Technical Documentation
 
-- 📑 **Comprehensive Presentation Deck (`.pptx`):** [`DeepPrice_Multimodal_Dynamic_Pricing_Presentation.pptx`](./DeepPrice_Multimodal_Dynamic_Pricing_Presentation.pptx)  
-  *14 executive-grade widescreen slides designed for academic evaluation, teacher viva, and business stakeholder reviews.*
 - 📄 **Master Architecture & Theory PDF:** [`docs_pdf/DeepPrice_Master_Model_Documentation.pdf`](./docs_pdf/DeepPrice_Master_Model_Documentation.pdf)
 - 📖 **Platform & AI Models Guide PDF:** [`docs_pdf/DeepPrice_Platform_and_AI_Models_Guide.pdf`](./docs_pdf/DeepPrice_Platform_and_AI_Models_Guide.pdf)
 - 🔍 **Interactive Code Walkthrough PDFs:** Located in the [`docs_pdf/`](./docs_pdf/) directory covering every Python module.
@@ -213,6 +211,11 @@ DeepPrice-MM/
 │   ├── real_text_embeddings_cache.npy   # Precomputed Sentence-BERT embeddings (384-D)
 │   ├── real_vision_embeddings_cache.npy # Precomputed ResNet-18 embeddings (512-D)
 │   └── real_images/                    # Real Flipkart catalog product images
+├── PPT AND REPORT/
+│   ├── DeepPrice_8_Slides_Presentation.pptx # Summarized 8-slide presentation deck
+│   ├── DeepPrice_Project_Report.docx        # Official Word Project Report (.docx)
+│   ├── DeepPrice_Project_Report.pdf         # Official PDF Project Report (.pdf)
+│   └── README.md                            # Markdown Project Report
 ├── docs_pdf/                           # Comprehensive technical documentation & code walkthroughs
 ├── static/                             # UI images, correlation heatmaps, ablation plots
 ├── templates/
@@ -221,8 +224,6 @@ DeepPrice-MM/
 ├── optimizer.py                        # Economics-constrained monotonic pricing optimizer
 ├── train_real_model.py                 # Full training pipeline with AdamW & Cosine Annealing
 ├── demo_live_training.py               # 18-second fast training demo for viva presentations
-├── build_presentation.py               # Automated PowerPoint (.pptx) deck generator
-├── DeepPrice_Multimodal_Dynamic_Pricing_Presentation.pptx # 14-slide executive presentation deck
 ├── requirements.txt                    # Project Python dependencies
 └── README.md                           # Documentation & setup guide
 ```

@@ -16,7 +16,6 @@ from docx.oxml.ns import nsdecls, qn
 BASE_DIR = Path(r"F:\multimodal_dynamic_pricing")
 STATIC_DIR = BASE_DIR / "static"
 DOCX_OUT_PATH = BASE_DIR / "PPT AND REPORT" / "DeepPrice_Project_Report.docx"
-ROOT_DOCX_PATH = BASE_DIR / "DeepPrice_Project_Report.docx"
 ARTIFACT_DOCX_PATH = Path(
     r"C:\Users\HP\.gemini\antigravity\brain\aed44f51-bec1-43f0-8633-f10bc019b4cd\DeepPrice_Project_Report.docx"
 )
@@ -719,10 +718,9 @@ def build_document():
     # Save and replicate cleanly
     DOCX_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(DOCX_OUT_PATH))
-    shutil.copyfile(str(DOCX_OUT_PATH), str(ROOT_DOCX_PATH))
     shutil.copyfile(str(DOCX_OUT_PATH), str(ARTIFACT_DOCX_PATH))
     print(f"Faithful Word Project Report saved to: {DOCX_OUT_PATH}")
-    print(f"Copied to root ({ROOT_DOCX_PATH}) and artifact ({ARTIFACT_DOCX_PATH})")
+    print(f"Copied to artifact ({ARTIFACT_DOCX_PATH})")
 
 
 if __name__ == "__main__":
