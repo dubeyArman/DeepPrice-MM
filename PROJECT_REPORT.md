@@ -140,19 +140,4 @@ Statistical correlation analysis over the 1,200 Flipkart dataset revealed fundam
 - **18-Second Fast Live Training Demo:** Script `demo_live_training.py` trains all 4 models from scratch in front of examiners in under 18 seconds.
 - **1-Click Desktop Launcher:** `Launch_DeepPrice_App.bat` launches the web app and opens the browser automatically on port 8501.
 
----
-
-## 10. Viva Voce Examination Defense Guide
-
-### Q1: Why choose ResNet-18 rather than a Vision Transformer (ViT) or CLIP?
-**Defense:** Dynamic pricing at catalog scale (millions of SKUs) requires sub-50ms latency and high server concurrency. ResNet-18 delivers high-quality 512-d aesthetic embeddings in <15ms with low memory footprint, striking the optimal balance between representational capacity and inference throughput.
-
-### Q2: How is the model prevented from recommending infinite prices?
-**Defense:** Standard unconstrained neural networks can extrapolate non-monotonically. DeepPrice-MM enforces an Economics-Constrained Monotonic Layer ($\frac{\partial Q}{\partial p} < 0$). Because profit is $(p - c) \cdot Q(p)$, profit approaches zero at cost and zero at infinite price, guaranteeing a strictly concave profit curve with a unique global maximum $p^*$.
-
-### Q3: How does the system handle cold-start items with zero sales history?
-**Defense:** Traditional tabular models fail on new SKUs because sales, reviews, and transaction counts are null. DeepPrice-MM utilizes the pre-trained Vision and NLP branches to extract intrinsic quality and brand signals directly from the product image and catalog text, enabling accurate pricing from day one.
-
----
-
 *Report generated for DeepPrice-MM Academic & Technical Evaluation. Deployed at [github.com/dubeyArman/DeepPrice-MM](https://github.com/dubeyArman/DeepPrice-MM).*

@@ -31,8 +31,8 @@ The dedicated [`PPT AND REPORT/`](./PPT%20AND%20REPORT/) folder contains:
 | File | Type | Description | Link |
 | :--- | :---: | :--- | :--- |
 | **`DeepPrice_8_Slides_Presentation.pptx`** | **Presentation** | **Summarized 8-Slide Presentation Deck** covering problem statement, tri-modal architecture, attention fusion, dataset, monotonic elasticity, 15.1% MAPE ablation benchmark, web app, and viva defense. | [**View PPTX**](./PPT%20AND%20REPORT/DeepPrice_8_Slides_Presentation.pptx) |
-| **`DeepPrice_Project_Report.docx`** | **Report (Word)** | **Microsoft Word Project Report** (.docx) with complete team enrollment, benchmark tables, and viva defense guide. | [**Download DOCX**](./PPT%20AND%20REPORT/DeepPrice_Project_Report.docx) |
-| **`DeepPrice_Project_Report.pdf`** | **Report (PDF)** | **Comprehensive Technical Project Report** formatted and styled with architecture diagrams, formulas, 4-model benchmarks, Pearson heatmap, and viva Q&A. | [**Download PDF**](./PPT%20AND%20REPORT/DeepPrice_Project_Report.pdf) |
+| **`DeepPrice_Project_Report.docx`** | **Report (Word)** | **Microsoft Word Project Report** (.docx) with complete team enrollment, architecture details, formulas, and 4-model benchmark tables. | [**Download DOCX**](./PPT%20AND%20REPORT/DeepPrice_Project_Report.docx) |
+| **`DeepPrice_Project_Report.pdf`** | **Report (PDF)** | **Comprehensive Technical Project Report** formatted with architecture details, formulas, 4-model benchmarks, and Pearson correlation insights. | [**Download PDF**](./PPT%20AND%20REPORT/DeepPrice_Project_Report.pdf) |
 | **`README.md`** | **Report (Markdown)** | Full readable GitHub-native technical project report rendered directly on GitHub. | [**Read Online**](./PPT%20AND%20REPORT/README.md) |
 
 ---

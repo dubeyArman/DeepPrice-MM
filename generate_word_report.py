@@ -170,48 +170,39 @@ def build_document():
     content_width = Inches(6.77)
 
     # ==========================================================================
-    # COVER PAGE (Faithful to PDF Cover Banner)
+    # COVER PAGE (Basic Typed Front Page — No Graphics or Shaded Boxes)
     # ==========================================================================
-    cover_tbl = doc.add_table(rows=2, cols=1)
-    cover_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-    set_table_widths(cover_tbl, [content_width])
-
-    # Top cover body cell
-    c_top = cover_tbl.rows[0].cells[0]
-    set_cell_background(c_top, "0F172A")
-    set_cell_margins(c_top, top=420, bottom=280, left=380, right=360)
-    set_cell_borders(c_top, left=("single", 36, "3B82F6"))
-
-    p_tag = c_top.paragraphs[0]
+    p_tag = doc.add_paragraph()
+    p_tag.paragraph_format.space_before = Pt(36)
     p_tag.paragraph_format.space_after = Pt(8)
-    r_tag = p_tag.add_run("RESEARCH & ENGINEERING PROJECT REPORT")
+    r_tag = p_tag.add_run("PROJECT REPORT")
     r_tag.font.name = FONT_BODY
-    r_tag.font.size = Pt(10)
+    r_tag.font.size = Pt(11)
     r_tag.font.bold = True
-    r_tag.font.color.rgb = COLOR_EMERALD
+    r_tag.font.color.rgb = COLOR_TEXT
 
-    p_title = c_top.add_paragraph()
-    p_title.paragraph_format.space_after = Pt(8)
+    p_title = doc.add_paragraph()
+    p_title.paragraph_format.space_after = Pt(10)
     r_title = p_title.add_run("DeepPrice-MM: Multimodal Dynamic Pricing Engine")
     r_title.font.name = FONT_BODY
-    r_title.font.size = Pt(25)
+    r_title.font.size = Pt(24)
     r_title.font.bold = True
-    r_title.font.color.rgb = COLOR_WHITE
+    r_title.font.color.rgb = COLOR_NAVY
 
-    p_sub = c_top.add_paragraph()
-    p_sub.paragraph_format.space_after = Pt(16)
+    p_sub = doc.add_paragraph()
+    p_sub.paragraph_format.space_after = Pt(18)
     r_sub = p_sub.add_run(
         "Cross-Modal Attention Fusion of Vision, Text & Econometric Signals with "
         "Economics-Constrained Monotonic Profit Optimization"
     )
     r_sub.font.name = FONT_BODY
-    r_sub.font.size = Pt(12.5)
-    r_sub.font.bold = True
-    r_sub.font.color.rgb = COLOR_BLUE_LIGHT
+    r_sub.font.size = Pt(12)
+    r_sub.font.color.rgb = COLOR_TEXT
 
-    p_desc = c_top.add_paragraph()
-    p_desc.paragraph_format.space_after = Pt(12)
-    p_desc.paragraph_format.line_spacing = 1.3
+    p_desc = doc.add_paragraph()
+    p_desc.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    p_desc.paragraph_format.space_after = Pt(28)
+    p_desc.paragraph_format.line_spacing = 1.25
     r_desc = p_desc.add_run(
         "A comprehensive technical investigation, architectural design, and empirical validation "
         "of deep multimodal neural networks for e-commerce price discovery. Grounded on 1,200 "
@@ -220,112 +211,50 @@ def build_document():
     )
     r_desc.font.name = FONT_BODY
     r_desc.font.size = Pt(10.5)
-    r_desc.font.color.rgb = RGBColor(203, 213, 225)
+    r_desc.font.color.rgb = COLOR_TEXT
 
-    # Bottom metadata cell in cover banner
-    c_bot = cover_tbl.rows[1].cells[0]
-    set_cell_background(c_bot, "1E293B")
-    set_cell_margins(c_bot, top=220, bottom=240, left=380, right=360)
-    set_cell_borders(c_bot, top=("single", 8, "334155"), left=("single", 36, "3B82F6"))
+    p_team_hdr = doc.add_paragraph()
+    p_team_hdr.paragraph_format.space_before = Pt(12)
+    p_team_hdr.paragraph_format.space_after = Pt(6)
+    r_th = p_team_hdr.add_run("Submitted By (Project Team & Enrollment):")
+    r_th.font.name = FONT_BODY
+    r_th.font.size = Pt(11)
+    r_th.font.bold = True
+    r_th.font.color.rgb = COLOR_NAVY
 
-    meta_tbl = c_bot.add_table(rows=1, cols=3)
-    meta_widths = [Inches(2.35), Inches(1.95), Inches(2.05)]
-    set_table_widths(meta_tbl, meta_widths)
-    meta_cells = meta_tbl.rows[0].cells
+    p_m1 = doc.add_paragraph()
+    p_m1.paragraph_format.space_after = Pt(4)
+    r_m1 = p_m1.add_run("1. Arman Dubey — Enrollment No: S25CSEU1315")
+    r_m1.font.name = FONT_BODY
+    r_m1.font.size = Pt(11)
+    r_m1.font.color.rgb = COLOR_TEXT
 
-    for mc in meta_cells:
-        set_cell_background(mc, "1E293B")
-        set_cell_margins(mc, top=40, bottom=40, left=40, right=80)
-        set_cell_borders(mc)
+    p_m2 = doc.add_paragraph()
+    p_m2.paragraph_format.space_after = Pt(24)
+    r_m2 = p_m2.add_run("2. Darshan Pingale — Enrollment No: S25CSE1307")
+    r_m2.font.name = FONT_BODY
+    r_m2.font.size = Pt(11)
+    r_m2.font.color.rgb = COLOR_TEXT
 
-    # Col 1: Team & Enrollment
-    mp0 = meta_cells[0].paragraphs[0]
-    mp0.paragraph_format.space_after = Pt(3)
-    r0 = mp0.add_run("PROJECT TEAM & ENROLLMENT\n")
-    r0.font.name = FONT_BODY
-    r0.font.size = Pt(8)
-    r0.font.bold = True
-    r0.font.color.rgb = RGBColor(148, 163, 184)
-    r0a = mp0.add_run("Arman Dubey — S25CSEU1315\n")
-    r0a.font.name = FONT_BODY
-    r0a.font.size = Pt(9.5)
-    r0a.font.bold = True
-    r0a.font.color.rgb = COLOR_WHITE
-    r0b = mp0.add_run("Darshan Pingale — S25CSE1307")
-    r0b.font.name = FONT_BODY
-    r0b.font.size = Pt(9.5)
-    r0b.font.bold = True
-    r0b.font.color.rgb = COLOR_BLUE_LIGHT
-
-    # Col 2: Tech Stack
-    mp1 = meta_cells[1].paragraphs[0]
-    mp1.paragraph_format.space_after = Pt(3)
-    r1 = mp1.add_run("CORE TECH STACK\n")
-    r1.font.name = FONT_BODY
-    r1.font.size = Pt(8)
-    r1.font.bold = True
-    r1.font.color.rgb = RGBColor(148, 163, 184)
-    r1a = mp1.add_run("PyTorch • S-BERT • ResNet-18\n")
-    r1a.font.name = FONT_BODY
-    r1a.font.size = Pt(9.5)
-    r1a.font.bold = True
-    r1a.font.color.rgb = COLOR_WHITE
-    r1b = mp1.add_run("FastAPI • Chart.js • Bootstrap 5")
-    r1b.font.name = FONT_BODY
-    r1b.font.size = Pt(8.5)
-    r1b.font.color.rgb = RGBColor(203, 213, 225)
-
-    # Col 3: Primary Metric Milestone
-    mp2 = meta_cells[2].paragraphs[0]
-    mp2.paragraph_format.space_after = Pt(3)
-    r2 = mp2.add_run("PRIMARY METRIC MILESTONE\n")
-    r2.font.name = FONT_BODY
-    r2.font.size = Pt(8)
-    r2.font.bold = True
-    r2.font.color.rgb = RGBColor(148, 163, 184)
-    r2a = mp2.add_run("15.1% MAPE | R² = 0.6084\n")
-    r2a.font.name = FONT_BODY
-    r2a.font.size = Pt(9.5)
-    r2a.font.bold = True
-    r2a.font.color.rgb = COLOR_WHITE
-    r2b = mp2.add_run("49.3% Error Reduction vs Baseline")
-    r2b.font.name = FONT_BODY
-    r2b.font.size = Pt(8.5)
-    r2b.font.bold = True
-    r2b.font.color.rgb = COLOR_EMERALD
-
-    # Remove empty default paragraph inside c_bot if present before table
-    doc.add_paragraph().paragraph_format.space_after = Pt(12)
-
-    # Table of Contents / Repository Reference Box on Cover Page
-    repo_tbl = doc.add_table(rows=1, cols=1)
-    repo_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-    set_table_widths(repo_tbl, [content_width])
-    rc = repo_tbl.rows[0].cells[0]
-    set_cell_background(rc, "F8FAFC")
-    set_cell_margins(rc, top=160, bottom=160, left=220, right=200)
-    set_cell_borders(
-        rc,
-        top=("single", 4, "E2E8F0"),
-        bottom=("single", 4, "E2E8F0"),
-        right=("single", 4, "E2E8F0"),
-        left=("single", 24, "10B981"),
-    )
-    rp = rc.paragraphs[0]
-    rp.paragraph_format.space_after = Pt(4)
-    r_rt = rp.add_run("DOCUMENT OVERVIEW & REPOSITORY REFERENCE\n")
-    r_rt.font.name = FONT_BODY
-    r_rt.font.size = Pt(9.5)
-    r_rt.font.bold = True
-    r_rt.font.color.rgb = COLOR_EMERALD_DARK
-    r_rb = rp.add_run(
-        "• Dataset Evaluated: 1,200 Real Flipkart E-Commerce SKUs (80/20 Train-Test Split)\n"
-        "• Models Benchmarked: Tabular-Only MLP, Text+Tabular, Vision+Tabular, DeepPrice-MM\n"
-        "• Source Repository: https://github.com/dubeyArman/DeepPrice-MM"
-    )
-    r_rb.font.name = FONT_BODY
-    r_rb.font.size = Pt(9.5)
-    r_rb.font.color.rgb = COLOR_TEXT
+    cover_details = [
+        ("Core Tech Stack: ", "PyTorch, Sentence-BERT (all-MiniLM-L6-v2), ResNet-18, FastAPI, Chart.js, Bootstrap 5"),
+        ("Dataset Evaluated: ", "1,200 Real Flipkart E-Commerce SKUs (80/20 Train-Test Split)"),
+        ("Models Benchmarked: ", "Tabular-Only MLP, Text+Tabular, Vision+Tabular, DeepPrice-MM"),
+        ("Primary Metric Milestone: ", "15.1% MAPE | R² = 0.6084 (49.3% Error Reduction vs Baseline)"),
+        ("Source Repository: ", "https://github.com/dubeyArman/DeepPrice-MM"),
+    ]
+    for label, val in cover_details:
+        pd_p = doc.add_paragraph()
+        pd_p.paragraph_format.space_after = Pt(6)
+        rl = pd_p.add_run(label)
+        rl.font.name = FONT_BODY
+        rl.font.size = Pt(10)
+        rl.font.bold = True
+        rl.font.color.rgb = COLOR_NAVY
+        rv = pd_p.add_run(val)
+        rv.font.name = FONT_BODY
+        rv.font.size = Pt(10)
+        rv.font.color.rgb = COLOR_TEXT
 
     doc.add_page_break()
 
@@ -772,35 +701,6 @@ def build_document():
         ("Launch_DeepPrice_App.bat", "code"),
         " launches the web app and opens the browser automatically on port 8501."
     ])
-
-    # ==========================================================================
-    # SECTION 10: Viva Voce Examination Defense Guide
-    # ==========================================================================
-    add_h2("10. Viva Voce Examination Defense Guide")
-    add_card(
-        "Q1: Why choose ResNet-18 rather than a Vision Transformer (ViT) or CLIP?",
-        [
-            "Dynamic pricing at catalog scale (millions of SKUs) requires sub-50ms latency and high server concurrency. "
-            "ResNet-18 delivers high-quality 512-d aesthetic embeddings in <15ms with low memory footprint, striking the "
-            "optimal balance between representational capacity and inference throughput."
-        ],
-    )
-    add_card(
-        "Q2: How is the model prevented from recommending infinite prices?",
-        [
-            "Standard unconstrained neural networks can extrapolate non-monotonically. DeepPrice-MM enforces an "
-            "Economics-Constrained Monotonic Layer (∂Q/∂p < 0). Because profit is (p - c)·Q(p), profit approaches zero "
-            "at cost and zero at infinite price, guaranteeing a strictly concave profit curve with a unique global maximum p*."
-        ],
-    )
-    add_card(
-        "Q3: How does the system handle cold-start items with zero sales history?",
-        [
-            "Traditional tabular models fail on new SKUs because sales, reviews, and transaction counts are null. "
-            "DeepPrice-MM utilizes the pre-trained Vision and NLP branches to extract intrinsic quality and brand "
-            "signals directly from the product image and catalog text, enabling accurate pricing from day one."
-        ],
-    )
 
     # Bottom Document Signoff
     p_end = doc.add_paragraph()

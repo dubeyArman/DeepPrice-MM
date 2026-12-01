@@ -43,54 +43,34 @@ body {
 
 .cover {
   page-break-after: always;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-  color: #ffffff;
-  padding: 60px 40px;
-  border-radius: 12px;
-  margin-bottom: 30px;
-  border-left: 8px solid #3b82f6;
+  background: #ffffff;
+  color: #1e293b;
+  padding: 36px 10px;
 }
 .cover h1 {
-  font-size: 26pt;
+  font-size: 24pt;
   font-weight: 800;
   margin: 0 0 10px 0;
-  color: #ffffff;
+  color: #0f172a;
   letter-spacing: -0.5px;
 }
 .cover .subtitle {
-  font-size: 13pt;
-  color: #60a5fa;
+  font-size: 12.5pt;
+  color: #334155;
   font-weight: 500;
-  margin: 0 0 25px 0;
+  margin: 0 0 20px 0;
 }
 .cover .desc {
   font-size: 10.5pt;
-  color: #94a3b8;
-  line-height: 1.6;
-  margin-bottom: 35px;
+  color: #334155;
+  line-height: 1.65;
+  margin-bottom: 28px;
 }
-.cover .meta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-top: 30px;
-  border-top: 1px solid #334155;
-  padding-top: 20px;
-}
-.cover .meta-item {
-  font-size: 9.5pt;
-}
-.cover .meta-label {
-  color: #94a3b8;
-  font-size: 8.5pt;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.cover .meta-val {
-  font-weight: 700;
-  color: #f8fafc;
-  font-size: 11pt;
-  margin-top: 4px;
+.cover .meta-list {
+  margin-top: 16px;
+  font-size: 10.5pt;
+  line-height: 1.8;
+  color: #1e293b;
 }
 
 h2 {
@@ -219,30 +199,22 @@ REPORT_HTML_CONTENT = f"""<!DOCTYPE html>
 </head>
 <body>
 
-  <!-- Cover Page -->
+  <!-- Cover Page (Basic Typed Front Page — No Graphics) -->
   <div class="cover">
-    <div style="font-size: 9pt; font-weight: 700; color: #10b981; letter-spacing: 1px; margin-bottom: 8px;">RESEARCH & ENGINEERING PROJECT REPORT</div>
+    <div style="font-size: 10.5pt; font-weight: 700; color: #1e293b; letter-spacing: 0.5px; margin-bottom: 10px;">PROJECT REPORT</div>
     <h1>DeepPrice-MM: Multimodal Dynamic Pricing Engine</h1>
     <div class="subtitle">Cross-Modal Attention Fusion of Vision, Text & Econometric Signals with Economics-Constrained Monotonic Profit Optimization</div>
     <div class="desc">
       A comprehensive technical investigation, architectural design, and empirical validation of deep multimodal neural networks for e-commerce price discovery. Grounded on 1,200 authentic Flipkart product SKUs, this system demonstrates a 49.3% error reduction over legacy tabular pricing and enforces microeconomic law-of-demand guarantees.
     </div>
-    <div class="meta-grid">
-      <div class="meta-item">
-        <div class="meta-label">Project Team &amp; Enrollment</div>
-        <div class="meta-val" style="font-size: 9.5pt;">Arman Dubey — S25CSEU1315</div>
-        <div class="meta-val" style="font-size: 9.5pt; color: #60a5fa;">Darshan Pingale — S25CSE1307</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Core Tech Stack</div>
-        <div class="meta-val">PyTorch • S-BERT • ResNet-18</div>
-        <div style="color: #cbd5e1; font-size: 8.5pt;">FastAPI • Chart.js • Bootstrap 5</div>
-      </div>
-      <div class="meta-item">
-        <div class="meta-label">Primary Metric Milestone</div>
-        <div class="meta-val">15.1% MAPE | R² = 0.6084</div>
-        <div style="color: #34d399; font-size: 8.5pt;">49.3% Error Reduction vs Baseline</div>
-      </div>
+    <div class="meta-list">
+      <div><strong>Submitted By (Project Team &amp; Enrollment):</strong></div>
+      <div>1. Arman Dubey — Enrollment No: S25CSEU1315</div>
+      <div style="margin-bottom: 16px;">2. Darshan Pingale — Enrollment No: S25CSE1307</div>
+      <div><strong>Core Tech Stack:</strong> PyTorch, Sentence-BERT (all-MiniLM-L6-v2), ResNet-18, FastAPI, Chart.js, Bootstrap 5</div>
+      <div><strong>Dataset Evaluated:</strong> 1,200 Real Flipkart E-Commerce SKUs (80/20 Train-Test Split)</div>
+      <div><strong>Primary Metric Milestone:</strong> 15.1% MAPE | R&sup2; = 0.6084 (49.3% Error Reduction vs Baseline)</div>
+      <div><strong>Source Repository:</strong> https://github.com/dubeyArman/DeepPrice-MM</div>
     </div>
   </div>
 
@@ -452,21 +424,6 @@ REPORT_HTML_CONTENT = f"""<!DOCTYPE html>
     <li><strong>1-Click Desktop Launcher:</strong> <code>Launch_DeepPrice_App.bat</code> launches the web app and opens the browser automatically on port 8501.</li>
   </ul>
 
-  <!-- Section 10: Viva Voce Examination Defense Guide -->
-  <h2>10. Viva Voce Examination Defense Guide</h2>
-  <div class="card">
-    <div class="card-title">Q1: Why choose ResNet-18 rather than a Vision Transformer (ViT) or CLIP?</div>
-    Dynamic pricing at catalog scale (millions of SKUs) requires sub-50ms latency and high server concurrency. ResNet-18 delivers high-quality 512-d aesthetic embeddings in &lt;15ms with low memory footprint, striking the optimal balance between representational capacity and inference throughput.
-  </div>
-  <div class="card">
-    <div class="card-title">Q2: How is the model prevented from recommending infinite prices?</div>
-    Standard unconstrained neural networks can extrapolate non-monotonically. DeepPrice-MM enforces an Economics-Constrained Monotonic Layer (&part;Q/&part;p &lt; 0). Because profit is (p - c)&middot;Q(p), profit approaches zero at cost and zero at infinite price, guaranteeing a strictly concave profit curve with a unique global maximum p*.
-  </div>
-  <div class="card">
-    <div class="card-title">Q3: How does the system handle cold-start items with zero sales history?</div>
-    Traditional tabular models fail on new SKUs because sales, reviews, and transaction counts are null. DeepPrice-MM utilizes the pre-trained Vision and NLP branches to extract intrinsic quality and brand signals directly from the product image and catalog text, enabling accurate pricing from day one.
-  </div>
-
   <div style="margin-top: 40px; padding-top: 15px; border-top: 1px solid #cbd5e1; font-size: 8.5pt; color: #64748b; text-align: center;">
     DeepPrice-MM Project Report &bull; GitHub Repository: https://github.com/dubeyArman/DeepPrice-MM &bull; Team: Arman Dubey (S25CSEU1315) &amp; Darshan Pingale (S25CSE1307)
   </div>
@@ -635,21 +592,6 @@ Statistical correlation analysis over the 1,200 Flipkart dataset revealed fundam
 - **Offline Embedding Precomputation:** Visual and textual representations are precomputed and cached as `.npy` files, removing GPU dependency for web serving.
 - **18-Second Fast Live Training Demo:** Script `demo_live_training.py` trains all 4 models from scratch in front of examiners in under 18 seconds.
 - **1-Click Desktop Launcher:** `Launch_DeepPrice_App.bat` launches the web app and opens the browser automatically on port 8501.
-
----
-
-## 10. Viva Voce Examination Defense Guide
-
-### Q1: Why choose ResNet-18 rather than a Vision Transformer (ViT) or CLIP?
-**Defense:** Dynamic pricing at catalog scale (millions of SKUs) requires sub-50ms latency and high server concurrency. ResNet-18 delivers high-quality 512-d aesthetic embeddings in <15ms with low memory footprint, striking the optimal balance between representational capacity and inference throughput.
-
-### Q2: How is the model prevented from recommending infinite prices?
-**Defense:** Standard unconstrained neural networks can extrapolate non-monotonically. DeepPrice-MM enforces an Economics-Constrained Monotonic Layer ($\\frac{\\partial Q}{\\partial p} < 0$). Because profit is $(p - c) \\cdot Q(p)$, profit approaches zero at cost and zero at infinite price, guaranteeing a strictly concave profit curve with a unique global maximum $p^*$.
-
-### Q3: How does the system handle cold-start items with zero sales history?
-**Defense:** Traditional tabular models fail on new SKUs because sales, reviews, and transaction counts are null. DeepPrice-MM utilizes the pre-trained Vision and NLP branches to extract intrinsic quality and brand signals directly from the product image and catalog text, enabling accurate pricing from day one.
-
----
 
 *Report generated for DeepPrice-MM Academic & Technical Evaluation. Deployed at [github.com/dubeyArman/DeepPrice-MM](https://github.com/dubeyArman/DeepPrice-MM).*
 """
