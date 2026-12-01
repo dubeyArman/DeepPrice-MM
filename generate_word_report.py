@@ -173,13 +173,14 @@ def build_document():
     # COVER PAGE (Basic Typed Front Page — No Graphics or Shaded Boxes)
     # ==========================================================================
     p_tag = doc.add_paragraph()
+    p_tag.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_tag.paragraph_format.space_before = Pt(36)
-    p_tag.paragraph_format.space_after = Pt(8)
+    p_tag.paragraph_format.space_after = Pt(18)
     r_tag = p_tag.add_run("PROJECT REPORT")
     r_tag.font.name = FONT_BODY
-    r_tag.font.size = Pt(11)
+    r_tag.font.size = Pt(28)
     r_tag.font.bold = True
-    r_tag.font.color.rgb = COLOR_TEXT
+    r_tag.font.color.rgb = COLOR_NAVY
 
     p_title = doc.add_paragraph()
     p_title.paragraph_format.space_after = Pt(10)
