@@ -230,9 +230,10 @@ DeepPrice-MM/
 
 ---
 
-## 👥 Project Team & Enrollment
-
+## 👥 Authors & Contributors
 - **Arman Dubey** — Enrollment: **S25CSEU1315**
 - **Darshan Pingale** — Enrollment: **S25CSE1307**
 - **GitHub:** [@dubeyArman](https://github.com/dubeyArman)
-- **Domain:** Multimodal Deep Learning, E-Commerce Pricing Intelligence, Microeconomic Optimization
+- **GitHub:** [@DarshanPPingale](https://github.com/DarshanPPingale)
+  
+- **Focus:** Multimodal Deep Learning, E-Commerce Pricing Intelligence, Microeconomic Optimization
